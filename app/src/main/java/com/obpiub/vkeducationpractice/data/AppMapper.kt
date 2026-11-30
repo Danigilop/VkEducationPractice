@@ -19,4 +19,16 @@ class AppMapper @Inject constructor() {
 
         )
     }
+
+    fun toDto(app: App): AppDetailsDto = AppDetailsDto(
+        name = app.name,
+        developer = app.developer,
+        category = app.category,
+        id = app.id,
+        ageRating = app.ageRating,
+        size = app.size,
+        iconUrl = app.iconUrl,
+        screenshotUrlList = app.screenshotUrlList,
+        description = app.description,
+    )
 }

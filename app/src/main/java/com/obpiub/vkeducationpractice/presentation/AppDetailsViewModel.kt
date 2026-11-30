@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.obpiub.vkeducationpractice.domain.App
 import com.obpiub.vkeducationpractice.domain.AppsRepository
+import com.obpiub.vkeducationpractice.domain.GetAppDetailsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -22,6 +23,7 @@ import javax.inject.Inject
 @HiltViewModel
 class AppDetailsViewModel @Inject constructor(
     repository: AppsRepository,
+    getAppDetails: GetAppDetailsUseCase,
     savedStateHandle: SavedStateHandle,
 
 ) : ViewModel() {
@@ -35,7 +37,7 @@ class AppDetailsViewModel @Inject constructor(
         viewModelScope.launch {
 
             val app = try {
-                repository.getApp(appId)
+                getAppDetails(appId)
             } catch (e: IOException) {
                 _state.value = AppDetailsState.Error("Не удалось загрузить приложение")
                 return@launch

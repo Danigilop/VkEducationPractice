@@ -18,7 +18,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -38,25 +38,22 @@ fun AppDetailsContent(
     onAppClick:(String) -> Unit,
     onShareClick:() -> Unit,
     onInstallClick:() -> Unit,
+    onWishlistClick: () -> Unit,
     installState: InstallState,
 ) {
     val context = LocalContext.current
     val underDevelopmentText = stringResource(R.string.under_developement)
 
-    var descriptionCollapsed by remember { mutableStateOf(false) }
+    var descriptionCollapsed by rememberSaveable(app.id) { mutableStateOf(false) }
 
     Column(modifier = modifier
         .verticalScroll(rememberScrollState())) {
         Toolbar(
-            onBackClick = {
-                onBackClick()
-            },
-            onShareClick = {
-                onShareClick()
-
-            },
-
-            )
+            onBackClick = onBackClick,
+            onShareClick = onShareClick,
+            isInWishlist = app.isInWishlist,
+            onWishlistClick = onWishlistClick,
+        )
         Spacer(Modifier.height(8.dp))
         AppDetailsHeader(
             app = app,
@@ -118,7 +115,8 @@ fun AppDetailsScreen(
     onBackClick: () -> Unit,
     onAppClick: (String) -> Unit,
     onShareClick: () -> Unit,
-    onInstallClick: () -> Unit
+    onInstallClick: () -> Unit,
+    onWishlistClick: () -> Unit,
 ) {
     when (state) {
         is AppDetailsState.Content -> {
@@ -130,6 +128,7 @@ fun AppDetailsScreen(
                 onAppClick = onAppClick,
                 onShareClick = onShareClick,
                 onInstallClick = onInstallClick,
+                onWishlistClick = onWishlistClick,
                 installState = state.installState,
 
             )

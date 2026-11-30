@@ -12,4 +12,8 @@
     <string name="under_developement">В процессе разработки</string>
     <string name="install_cancel">Отменить (%1$d%%)</string>
     <string name="install_completed">Установлено</string>
+    <string name="app_details_wishlist_add">Добавить в избранное</string>
+    <string name="app_details_wishlist_remove">Удалить из избранного</string>
+    <string name="app_details_wishlist_error">Не удалось изменить избранное</string>
+    <string name="app_details_refresh_error">Не удалось обновить данные приложения</string>
 </resources>

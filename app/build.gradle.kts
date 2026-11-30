@@ -37,7 +37,13 @@ android {
     }
 }
 
+ksp {
+    arg("room.schemaLocation", file("schemas").path)
+}
+
 dependencies {
+    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)
     implementation(libs.coil.compose)
     implementation("androidx.hilt:hilt-lifecycle-viewmodel-compose:1.3.0")
     implementation(libs.retrofit)

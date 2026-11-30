@@ -1,10 +1,11 @@
 package com.obpiub.vkeducationpractice
 
 import com.obpiub.vkeducationpractice.domain.App
-import com.obpiub.vkeducationpractice.domain.AppsRepository
+import com.obpiub.vkeducationpractice.domain.AppDetailsRepository
 import com.obpiub.vkeducationpractice.domain.GetAppDetailsUseCase
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
@@ -47,20 +48,18 @@ class GetAppDetailsUseCaseTest {
         assertSame(failure, runCatching { getDetails(appDetails.id) }.exceptionOrNull())
     }
 
-    private class DetailsRepository : AppsRepository {
+    private class DetailsRepository : AppDetailsRepository {
         var failure: Exception? = null
         val requestedIds = mutableListOf<String>()
 
-        override suspend fun getApp(id: String): App {
+        override suspend fun refreshAppDetails(id: String): App {
             requestedIds.add(id)
             failure?.let { throw it }
             return appDetails
         }
 
-        override suspend fun getCatalog() = error("Unexpected catalog request")
+        override fun observeAppDetails(id: String) = emptyFlow<App>()
 
-        override suspend fun loadRatingsSequentially(ids: List<String>) = error("Unexpected ratings request")
-
-        override suspend fun loadRatingsInParallel(ids: List<String>) = error("Unexpected ratings request")
+        override suspend fun toggleWishlist(id: String) = error("Unexpected wishlist request")
     }
 }

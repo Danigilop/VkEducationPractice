@@ -1,13 +1,15 @@
 package com.obpiub.vkeducationpractice.presentation
 
 import android.content.Intent
+import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -42,6 +44,12 @@ fun AppNavigation(
         composable("details/{appId}") {
             val detailsViewModel: AppDetailsViewModel = hiltViewModel()
             val detailsState by detailsViewModel.state.collectAsStateWithLifecycle()
+            val context = LocalContext.current
+            LaunchedEffect(detailsViewModel, context) {
+                detailsViewModel.messageIds.collect { messageId ->
+                    Toast.makeText(context, messageId, Toast.LENGTH_SHORT).show()
+                }
+            }
 
             AppDetailsScreen(
                 state = detailsState,
@@ -67,6 +75,7 @@ fun AppNavigation(
                     navController.context.startActivity(chooser)
                 },
                 onInstallClick = detailsViewModel::onInstallClick,
+                onWishlistClick = detailsViewModel::onWishlistClick,
             )
             }
         }
